@@ -41,7 +41,7 @@
         └── pre-commit        # 提交前检查是否同步更新 TASKS.md / CHANGELOG.md
 ```
 
-*(后续将按任务逐步新增 `drivers/`、`apps/` 等子目录。)*
+*(后续将按任务逐步新增 `busybox/`、`drivers/`、`apps/` 等子目录。)*
 
 ## 开发与编译环境
 

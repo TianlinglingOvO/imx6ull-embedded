@@ -32,9 +32,29 @@
   - [x] 修改 U-Boot 版本标签（`-sutady`）与默认 `fdt_file`（`imx6ull-sutady-emmc-7-1024x600.dtb`），更新专属 `.vbs` 与 `ucl2.xml`（集成 U-Boot / `zImage` / `.dtb` / `psplash`）并通过静态 XML/文件/MD5 全校验
   - [!] 实机验证专属 MfgTool 烧录流程（待下周三完成平时实验后刷入 eMMC 验收）
 
-## 阶段 2：期末大作业主体（待确定选题后细化）
+## 阶段 2：期末大作业正式考核实施（对照 `doc/课程期末考核要求.docx`）
 
-- [ ] 明确最终大作业考核细则与选题方向
-- [ ] 设计系统架构（驱动层 / Linux C 应用层 / Qt 加分界面）
-- [ ] 分模块实现、板端联调与文档整理
-- [ ] 整理代码与交付材料并推送至 GitHub
+> **项目名称**：基于 I.MX6ULL 的嵌入式 Linux 系统构建与驱动开发（个人标签：`sutady`）
+> **功能拓展路线（满分 8/8 分）**：第一段 ① U-Boot 自定义命令（3 分）→ 第二段 ③ 开机进入用户登录（2 分）→ 第三段 ⑤ 设备树方式描述 LED（3 分）
+
+- [x] 研读《课程期末考核要求.docx》与《考查报告模板.docx》，确定 6 项基本要求与三段拓展路线
+- [ ] **2.1 完善 U-Boot 移植与个性化（基本要求 2 + 拓展一段 ①）**
+  - [ ] 在 `uboot/cmd/Kconfig` 新增 `CONFIG_CMD_CIALLO` / `CONFIG_CMD_MYINFO`，改 `cmd/Makefile` 为 `obj-$(CONFIG_CMD_...)` 并在 `mx6ull_alientek_emmc_defconfig` 中开启
+  - [ ] 在板级文件 `show_board_info()` / `checkboard()` 中植入清晰个人标识（姓名/学号/`sutady`），重编 `u-boot.imx` 并通过 `uuu` 验证串口启动信息与自定义命令
+- [ ] **2.2 专属设备树 `.dts` 与内核整理（基本要求 3）**
+  - [ ] 创建专属设备树 `kernel/arch/arm/boot/dts/imx6ull-sutady-emmc.dts`（7 寸 `1024x600` 屏 + LED 设备树节点与 `pinctrl`），编译生成 `imx6ull-sutady-emmc-7-1024x600.dtb` 并记录 `.config` / `.dts` 生成过程
+- [ ] **2.3 BusyBox 根文件系统构建、用户登录与 `rootfs.ext4` 镜像（基本要求 4 + 拓展二段 ③）**
+  - [ ] 解压 `ResourceLibrary/rootsys/busybox-1.29.0.tar.zip` 至 `busybox/` 并交叉编译
+  - [ ] 编写脚本化根文件系统构建脚本（完整目录结构、动态库、`/etc/inittab`、`/etc/init.d/rcS`、`/etc/fstab`、`/etc/profile`，集成 `psplash` 进度条）
+  - [ ] 配置 `getty`/`login` 与 `/etc/passwd`、`/etc/shadow` 实现开机账号密码登录（拓展二段 ③）
+  - [ ] 制作 `rootfs.ext4` 镜像并记录制作命令、镜像大小与优化对比数据
+- [ ] **2.4 设备树版 LED 字符设备驱动与规律亮灭测试程序（基本要求 5 + 拓展三段 ⑤）**
+  - [ ] 在 `drivers/led/` 编写字符设备驱动（`alloc_chrdev_region`、`cdev`、`file_operations`、`class_create`/`device_create` 自动建节点、`of_get_named_gpio` 设备树引脚解析、并发互斥/原子锁保护）
+  - [ ] 编写用户态规律亮灭测试程序（可复现节奏，如 SOS / 心跳闪烁），集成到根文件系统并完成加载与实测
+- [ ] **2.5 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 全链路实机验收（基本要求 6 + 预热 3 收尾）**
+  - [ ] 更新 `mfgtool-sutady`（`cfg.ini`、`ucl2.xml`、专属镜像）支持将自制 `rootfs.ext4` + 专属 U-Boot/内核/`.dtb`/驱动完整烧录至 eMMC
+  - [ ] 通过 USB-OTG 实机刷入 eMMC，切回 eMMC（`10100110`）启动完成全部 6 项端到端测试并留存截图
+- [ ] **2.6 交付材料打包与考查报告撰写（附录 A & B）**
+  - [ ] 拍摄 ≤3 分钟 eMMC 启动全过程演示视频（上电 → 开机图 → 用户登录 → 命令行 → LED 规律亮灭）
+  - [ ] 导出 U-Boot / 内核改动补丁（diff）、`.config`/`.dts`、驱动与测试程序、rootfs 构建脚本、mfgtool 配置与全部镜像并打包
+  - [ ] 按模板完成 12 页+ Word 考查报告（七大模块 + 附录 A/B）并推送最终代码至 GitHub
