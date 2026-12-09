@@ -42,6 +42,8 @@
 │   └── libbb/                # printable_string.c / unicode.c（中文显示支持）
 ├── rootfs-overlay/           # 根文件系统核心启动配置（由构建脚本同步至 rootfs/）
 │   └── etc/                  # inittab、fstab、init.d/rcS、profile
+├── drivers/                  # 嵌入式驱动与用户态测试程序
+│   └── led/                  # LED 字符设备驱动（cjz_led.c / cjz_led_app.c / Makefile）
 ├── mfgtool/                  # 专属 MfgTool（cjz）核心配置留档
 │   ├── Mfgtool2-cjz-eMMC.vbs              # Windows 一键烧录入口（-l eMMC-cjz）
 │   └── ucl2.xml              # 含 <LIST name="eMMC-cjz"> 一条龙烧录配置
@@ -51,8 +53,6 @@
     └── git-hooks/
         └── pre-commit        # 提交前检查是否同步更新 TASKS.md / CHANGELOG.md
 ```
-
-*(后续将按任务逐步新增 `drivers/` 子目录。)*
 
 ## 开发与编译环境
 

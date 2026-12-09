@@ -4,6 +4,17 @@
 
 ---
 
+## [2026-12-10] 存档：搭建基本要求 5（LED 字符设备驱动）极简骨架
+
+### 新增
+- 新建 `drivers/led/` 目录并搭建贴合实验五 + 新字符设备教材风格的极简骨架（未引入多余复杂结构）：
+  - `drivers/led/Makefile`：支持一键编译 `cjz_led.ko`、`cjz_led_app` 及 `make deploy` 部署到 `rootfs-overlay/drivers/`；
+  - `drivers/led/cjz_led.c`：完成 `GPIO1_IO03` 寄存器映射、动态设备号、`cdev`、自动建 `/dev/cjz_led` 节点与逆序卸载框架，预留 `TODO 1`（`led_switch`）与 `TODO 2`（`led_write`）；
+  - `drivers/led/cjz_led_app.c`：完成设备打开与 `blink_once()` 辅助函数，预留 `TODO 3`（规律亮灭循环）。
+- 同步更新 `TASKS.md`（标记基本要求 5 为进行中 `[-]`）与 `README.md` 目录说明。
+
+---
+
 ## [2026-12-09] 完成任务 2.3（表 1 第 4 项）：BusyBox 根文件系统构建与 `rootfs.ext4` 镜像
 
 ### 新增与修改
