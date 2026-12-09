@@ -38,9 +38,9 @@
 > **功能拓展路线（满分 8/8 分）**：第一段 ① U-Boot 自定义命令（3 分）→ 第二段 ③ 开机进入用户登录（2 分）→ 第三段 ⑤ 设备树方式描述 LED（3 分）
 
 - [x] 研读《课程期末考核要求.docx》与《考查报告模板.docx》，确定 6 项基本要求与三段拓展路线
-- [ ] **2.1 完善 U-Boot 移植与个性化（基本要求 2 + 拓展一段 ①）**
-  - [ ] 在 `uboot/cmd/Kconfig` 新增 `CONFIG_CMD_CIALLO` / `CONFIG_CMD_MYINFO`，改 `cmd/Makefile` 为 `obj-$(CONFIG_CMD_...)` 并在 `mx6ull_alientek_emmc_defconfig` 中开启
-  - [ ] 在板级文件 `show_board_info()` / `checkboard()` 中植入清晰个人标识（姓名/学号/`sutady`），重编 `u-boot.imx` 并通过 `uuu` 验证串口启动信息与自定义命令
+- [x] **2.1 完善 U-Boot 移植与个性化（基本要求 2 + 拓展一段 ①）**
+  - [x] 在 `uboot/cmd/Kconfig` 新增 `CONFIG_CMD_CIALLO` / `CONFIG_CMD_MYINFO`，改 `cmd/Makefile` 为 `obj-$(CONFIG_CMD_...)` 并在 `mx6ull_alientek_emmc_defconfig` 中开启
+  - [x] 在板级文件 `checkboard()` 中植入清晰个人标识（`Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)`），重编 `u-boot.imx` 并通过 `uuu` 实机验证串口启动信息与自定义命令
 - [ ] **2.2 专属设备树 `.dts` 与内核整理（基本要求 3）**
   - [ ] 创建专属设备树 `kernel/arch/arm/boot/dts/imx6ull-sutady-emmc.dts`（7 寸 `1024x600` 屏 + LED 设备树节点与 `pinctrl`），编译生成 `imx6ull-sutady-emmc-7-1024x600.dtb` 并记录 `.config` / `.dts` 生成过程
 - [ ] **2.3 BusyBox 根文件系统构建、用户登录与 `rootfs.ext4` 镜像（基本要求 4 + 拓展二段 ③）**

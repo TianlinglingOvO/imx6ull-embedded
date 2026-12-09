@@ -18,12 +18,15 @@
 ├── pkg/                      # 原始源码压缩包（已忽略，不入库）
 ├── build/                    # 临时演示镜像等构建输出（已忽略，不入库）
 ├── uboot/                    # 正点原子 U-Boot 源码树（仅精准跟踪自研改动文件）
-│   ├── Makefile              # EXTRAVERSION = -sutady
-│   ├── include/configs/mx6ull_alientek_emmc.h  # 默认 fdt_file = imx6ull-sutady-emmc-7-1024x600.dtb
+│   ├── Makefile              # EXTRAVERSION = -sutady，默认 ARCH=arm / CROSS_COMPILE
+│   ├── board/freescale/mx6ull_alientek_emmc/mx6ull_alientek_emmc.c # checkboard() 个人标识
+│   ├── configs/mx6ull_alientek_emmc_defconfig # 默认开启 CONFIG_CMD_CIALLO / MYINFO
+│   ├── include/configs/mx6ull_alientek_emmc.h # 默认 fdt_file = imx6ull-sutady-emmc-7-1024x600.dtb
 │   └── cmd/
+│       ├── Kconfig           # Custom command (sutady) 菜单配置项
 │       ├── ciallo.c          # 自定义命令：ciallo
 │       ├── myinfo.c          # 自定义交互命令：myinfo
-│       └── Makefile          # 注册自定义命令编译目标
+│       └── Makefile          # 受 CONFIG_CMD_CIALLO / MYINFO 控制编译
 ├── kernel/                   # 正点原子 Linux 4.1.15 v2.7 源码树（仅精准跟踪改动文件）
 │   ├── Makefile              # 默认 ARCH=arm / CROSS_COMPILE=arm-linux-gnueabihf-
 │   ├── drivers/video/console/fbcon.c      # 取消旧居中高度偏移以支持全屏 Logo

@@ -12,8 +12,8 @@ obj-$(CONFIG_CMD_BOOTM) += bootm.o
 obj-y += help.o
 obj-y += version.o
 # my command
-obj-y += ciallo.o
-obj-y += myinfo.o
+obj-$(CONFIG_CMD_CIALLO) += ciallo.o
+obj-$(CONFIG_CMD_MYINFO) += myinfo.o
 
 # command
 obj-$(CONFIG_CMD_AES) += aes.o

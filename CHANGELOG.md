@@ -4,6 +4,23 @@
 
 ---
 
+## [2026-12-09] 完成任务 2.1：完善 U-Boot 板级个人标识与自定义命令 Kconfig 化
+
+### 修改与配置
+- **板级个人标识**：修改 `uboot/board/freescale/mx6ull_alientek_emmc/mx6ull_alientek_emmc.c` 第 811 行 `checkboard()`，串口启动输出 `Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)`。
+- **自定义命令 Kconfig 化（满足拓展一段 ①）**：
+  - 在 `uboot/cmd/Kconfig` 末尾新增 `menu "Custom command (sutady)"`，定义 `CONFIG_CMD_CIALLO` 与 `CONFIG_CMD_MYINFO`；
+  - 将 `uboot/cmd/Makefile` 中 `ciallo.o`、`myinfo.o` 升级为 `obj-$(CONFIG_CMD_CIALLO)` / `obj-$(CONFIG_CMD_MYINFO)`；
+  - 在 `uboot/configs/mx6ull_alientek_emmc_defconfig` 显式开启 `CONFIG_CMD_CIALLO=y` 与 `CONFIG_CMD_MYINFO=y`。
+- **简化编译**：修改 `uboot/Makefile` 第 249~250 行设置 `ARCH = arm` 与 `CROSS_COMPILE = arm-linux-gnueabihf-`，支持直接 `make mx6ull_alientek_emmc_defconfig && make -j12`。
+
+### 验证与交付
+- 重新执行 `make mx6ull_alientek_emmc_defconfig`（校验 `.config` 中两个 `CONFIG_CMD_*` 均生效）并编译生成 `uboot/u-boot.imx`（415 KB）。
+- 通过 `uuu SDP: boot -f uboot/u-boot.imx` 纯内存实机启动验证，SecureCRT 完整输出 `U-Boot 2016.03-sutady`、`Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)`、`DRAM: 512 MiB`、`MMC: FSL_SDHC: 0, FSL_SDHC: 1`，且 `help ciallo`、`ciallo`、`myinfo` 均运行正常。
+- 同步更新最新 `u-boot.imx` 至共享目录 `output/uboot/u-boot-imx6ull-sutady-emmc.imx` 与 `mfgtool-sutady/Profiles/Linux/OS Firmware/files/boot/u-boot-imx6ull-sutady-emmc.imx`，更新 `output/README.txt` MD5 校验值。
+
+---
+
 ## [2026-12-02] 确定期末大作业正式考核实施方案与阶段 2 清单
 
 ### 更新
