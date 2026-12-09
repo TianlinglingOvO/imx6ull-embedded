@@ -4,6 +4,17 @@
 
 ---
 
+## [2026-12-09] 统一对外验收主标识为 `cjz`（保留 `sutady` 彩蛋）
+
+### 修改与同步
+- 为便于期末验收与老师辨识，将对外主标识与文件名统一规范为 `cjz`，同时保留个人彩蛋：
+  - `uboot/Makefile`：`EXTRAVERSION` 由 `-sutady` 改为 `-cjz`（启动首行输出 `U-Boot 2016.03-cjz`）；
+  - `uboot/include/configs/mx6ull_alientek_emmc.h`：默认 `fdt_file` 改为 `imx6ull-cjz-emmc-7-1024x600.dtb`；
+  - 保留 `checkboard()` 中的 `Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)` 与 `myinfo` 交互彩蛋。
+- 重编 `uboot/u-boot.imx` 并同步迁移共享目录：`mfgtool-sutady/` → `mfgtool-cjz/`（`Mfgtool2-cjz-eMMC.vbs`、`<LIST name="eMMC-cjz">` 及 `u-boot-imx6ull-cjz-emmc.imx` / `zImage-cjz` / `imx6ull-cjz-emmc-7-1024x600.dtb`），更新仓库 `mfgtool/` 与共享区 `output/` 清单，并重新通过静态 XML/文件/二进制字符串全校验。
+
+---
+
 ## [2026-12-09] 完成任务 2.1：完善 U-Boot 板级个人标识与自定义命令 Kconfig 化
 
 ### 修改与配置

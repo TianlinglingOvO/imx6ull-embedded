@@ -27,22 +27,22 @@
   - [x] 准备独立的大作业 Linux 内核源码（正点原子 v2.7）与编译配置
   - [x] 制作并替换自定义内核开机 Logo（`1024x600` 全屏 `deepseeks`）及 `fbmem.c`/`fbcon.c` 全屏显示验证
   - [x] 拉取、定制配色与图片（`deepseek_taffy` + 蓝白进度条）并交叉编译 `psplash`，通过 `uuu` 纯内存 `initramfs` 实机验证 0%→100% 动画效果
-- [-] **预热 3 — 制作专属 MfgTool 烧录工具（个人标签：`sutady`）**
-  - [x] 获取 MfgTool 基础包（复用 `ResourceLibrary/developmentTools/mfgtool-1.zip` 解压搭建 `mfgtool-sutady/`）
-  - [x] 修改 U-Boot 版本标签（`-sutady`）与默认 `fdt_file`（`imx6ull-sutady-emmc-7-1024x600.dtb`），更新专属 `.vbs` 与 `ucl2.xml`（集成 U-Boot / `zImage` / `.dtb` / `psplash`）并通过静态 XML/文件/MD5 全校验
-  - [!] 实机验证专属 MfgTool 烧录流程（待下周三完成平时实验后刷入 eMMC 验收）
+- [-] **预热 3 — 制作专属 MfgTool 烧录工具（主标识：`cjz`）**
+  - [x] 获取 MfgTool 基础包（复用 `ResourceLibrary/developmentTools/mfgtool-1.zip` 解压搭建 `mfgtool-cjz/`）
+  - [x] 修改 U-Boot 版本标签（`-cjz`）与默认 `fdt_file`（`imx6ull-cjz-emmc-7-1024x600.dtb`），更新专属 `.vbs` 与 `ucl2.xml`（集成 U-Boot / `zImage` / `.dtb` / `psplash`）并通过静态 XML/文件/MD5 全校验
+  - [!] 实机验证专属 MfgTool 烧录流程（待完成自制 `rootfs.ext4` 与 LED 驱动后统一刷入 eMMC 验收）
 
 ## 阶段 2：期末大作业正式考核实施（对照 `doc/课程期末考核要求.docx`）
 
-> **项目名称**：基于 I.MX6ULL 的嵌入式 Linux 系统构建与驱动开发（个人标签：`sutady`）
+> **项目名称**：基于 I.MX6ULL 的嵌入式 Linux 系统构建与驱动开发（主标识：`cjz` · 彩蛋标签：`sutady`）
 > **功能拓展路线（满分 8/8 分）**：第一段 ① U-Boot 自定义命令（3 分）→ 第二段 ③ 开机进入用户登录（2 分）→ 第三段 ⑤ 设备树方式描述 LED（3 分）
 
 - [x] 研读《课程期末考核要求.docx》与《考查报告模板.docx》，确定 6 项基本要求与三段拓展路线
 - [x] **2.1 完善 U-Boot 移植与个性化（基本要求 2 + 拓展一段 ①）**
   - [x] 在 `uboot/cmd/Kconfig` 新增 `CONFIG_CMD_CIALLO` / `CONFIG_CMD_MYINFO`，改 `cmd/Makefile` 为 `obj-$(CONFIG_CMD_...)` 并在 `mx6ull_alientek_emmc_defconfig` 中开启
-  - [x] 在板级文件 `checkboard()` 中植入清晰个人标识（`Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)`），重编 `u-boot.imx` 并通过 `uuu` 实机验证串口启动信息与自定义命令
+  - [x] 统一外部标识为 `-cjz` / `imx6ull-cjz-emmc-7-1024x600.dtb`，保留 `checkboard()` 中的 `Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)` 与 `myinfo` 彩蛋，重编 `u-boot.imx` 并同步校验
 - [ ] **2.2 专属设备树 `.dts` 与内核整理（基本要求 3）**
-  - [ ] 创建专属设备树 `kernel/arch/arm/boot/dts/imx6ull-sutady-emmc.dts`（7 寸 `1024x600` 屏 + LED 设备树节点与 `pinctrl`），编译生成 `imx6ull-sutady-emmc-7-1024x600.dtb` 并记录 `.config` / `.dts` 生成过程
+  - [ ] 创建专属设备树 `kernel/arch/arm/boot/dts/imx6ull-cjz-emmc.dts`（7 寸 `1024x600` 屏 + LED 设备树节点与 `pinctrl`），编译生成 `imx6ull-cjz-emmc-7-1024x600.dtb` 并记录 `.config` / `.dts` 生成过程
 - [ ] **2.3 BusyBox 根文件系统构建、用户登录与 `rootfs.ext4` 镜像（基本要求 4 + 拓展二段 ③）**
   - [ ] 解压 `ResourceLibrary/rootsys/busybox-1.29.0.tar.zip` 至 `busybox/` 并交叉编译
   - [ ] 编写脚本化根文件系统构建脚本（完整目录结构、动态库、`/etc/inittab`、`/etc/init.d/rcS`、`/etc/fstab`、`/etc/profile`，集成 `psplash` 进度条）
@@ -52,7 +52,7 @@
   - [ ] 在 `drivers/led/` 编写字符设备驱动（`alloc_chrdev_region`、`cdev`、`file_operations`、`class_create`/`device_create` 自动建节点、`of_get_named_gpio` 设备树引脚解析、并发互斥/原子锁保护）
   - [ ] 编写用户态规律亮灭测试程序（可复现节奏，如 SOS / 心跳闪烁），集成到根文件系统并完成加载与实测
 - [ ] **2.5 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 全链路实机验收（基本要求 6 + 预热 3 收尾）**
-  - [ ] 更新 `mfgtool-sutady`（`cfg.ini`、`ucl2.xml`、专属镜像）支持将自制 `rootfs.ext4` + 专属 U-Boot/内核/`.dtb`/驱动完整烧录至 eMMC
+  - [ ] 更新 `mfgtool-cjz`（`cfg.ini`、`ucl2.xml`、专属镜像）支持将自制 `rootfs.ext4` + 专属 U-Boot/内核/`.dtb`/驱动完整烧录至 eMMC
   - [ ] 通过 USB-OTG 实机刷入 eMMC，切回 eMMC（`10100110`）启动完成全部 6 项端到端测试并留存截图
 - [ ] **2.6 交付材料打包与考查报告撰写（附录 A & B）**
   - [ ] 拍摄 ≤3 分钟 eMMC 启动全过程演示视频（上电 → 开机图 → 用户登录 → 命令行 → LED 规律亮灭）

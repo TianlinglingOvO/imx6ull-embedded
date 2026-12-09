@@ -193,7 +193,7 @@
 	<CMD state="Updater" type="push" body="$ echo Update Complete!">Done</CMD>
   </LIST>
 
-  <LIST name="eMMC-sutady" desc="Choose eMMC as media (sutady)">
+  <LIST name="eMMC-cjz" desc="Choose eMMC as media (cjz)">
 	<!-- 1. BootStrap: load temporary firmware into RAM via USB OTG -->
 	<CMD state="BootStrap" type="boot" body="BootStrap" file="firmware/u-boot-imx6ull-14x14-emmc.imx" ifdev="MX6ULL">Loading U-boot</CMD>
 
@@ -213,11 +213,11 @@
 	<CMD state="Updater" type="push" body="$ tar -xf $FILE "> Partitioning...</CMD>
 	<CMD state="Updater" type="push" body="$ sh mksdcard.sh /dev/mmcblk1"> Partitioning...</CMD>
 
-	<!-- 3. Burn sutady U-Boot (with ciallo/myinfo, -sutady tag, default sutady dtb) -->
+	<!-- 3. Burn cjz U-Boot (with ciallo/myinfo, -cjz tag, default cjz dtb) -->
 	<CMD state="Updater" type="push" body="$ dd if=/dev/zero of=/dev/mmcblk1 bs=1k seek=768 conv=fsync count=8">clear u-boot env</CMD>
 	<CMD state="Updater" type="push" body="$ echo 0 > /sys/block/mmcblk1boot0/force_ro">access boot partition 1</CMD>
-	<CMD state="Updater" type="push" body="send" file="files/boot/u-boot-imx6ull-sutady-emmc.imx" ifdev="MX6ULL">Sending sutady U-Boot</CMD>
-	<CMD state="Updater" type="push" body="$ dd if=$FILE of=/dev/mmcblk1boot0 bs=512 seek=2">write sutady U-Boot to eMMC</CMD>
+	<CMD state="Updater" type="push" body="send" file="files/boot/u-boot-imx6ull-cjz-emmc.imx" ifdev="MX6ULL">Sending cjz U-Boot</CMD>
+	<CMD state="Updater" type="push" body="$ dd if=$FILE of=/dev/mmcblk1boot0 bs=512 seek=2">write cjz U-Boot to eMMC</CMD>
 	<CMD state="Updater" type="push" body="$ echo 1 > /sys/block/mmcblk1boot0/force_ro"> re-enable read-only access </CMD>
 	<CMD state="Updater" type="push" body="$ mmc bootpart enable 1 1 /dev/mmcblk1">enable boot partition 1 to boot</CMD>
 
@@ -227,13 +227,13 @@
 	<CMD state="Updater" type="push" body="$ mkdir -p /mnt/mmcblk1p1"/>
 	<CMD state="Updater" type="push" body="$ mount -t vfat /dev/mmcblk1p1 /mnt/mmcblk1p1"/>
 
-	<!-- 5. Burn sutady kernel zImage (with 1024x600 fullscreen deepseeks boot logo) -->
-	<CMD state="Updater" type="push" body="send" file="files/boot/zImage-sutady" ifdev="MX6ULL">Sending sutady kernel zImage</CMD>
+	<!-- 5. Burn cjz kernel zImage (with 1024x600 fullscreen deepseeks boot logo) -->
+	<CMD state="Updater" type="push" body="send" file="files/boot/zImage-cjz" ifdev="MX6ULL">Sending cjz kernel zImage</CMD>
 	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p1/zImage" ifdev="MX6ULL">write kernel image to eMMC</CMD>
 
-	<!-- 6. Burn sutady 7-inch 1024x600 device tree dtb (matches U-Boot default fdt_file) -->
-	<CMD state="Updater" type="push" body="send" file="files/boot/imx6ull-sutady-emmc-7-1024x600.dtb" ifdev="MX6ULL">Sending sutady Device Tree file</CMD>
-	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p1/imx6ull-sutady-emmc-7-1024x600.dtb" ifdev="MX6ULL">write sutady device tree to eMMC</CMD>
+	<!-- 6. Burn cjz 7-inch 1024x600 device tree dtb (matches U-Boot default fdt_file) -->
+	<CMD state="Updater" type="push" body="send" file="files/boot/imx6ull-cjz-emmc-7-1024x600.dtb" ifdev="MX6ULL">Sending cjz Device Tree file</CMD>
+	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p1/imx6ull-cjz-emmc-7-1024x600.dtb" ifdev="MX6ULL">write cjz device tree to eMMC</CMD>
 
 	<CMD state="Updater" type="push" body="$ sleep 1">delay</CMD>
 	<CMD state="Updater" type="push" body="$ sync">Sync...</CMD>
@@ -251,18 +251,18 @@
 	<CMD state="Updater" type="push" body="$ mkdir -p /mnt/mmcblk1p2/lib/modules">Mkdir -p /mnt/mmcblk1p2/lib/modules</CMD>
 	<CMD state="Updater" type="push" body="$ tar jxf $FILE -C /mnt/mmcblk1p2/lib/modules/" ifdev="MX6ULL">tar Modules file</CMD>
 
-	<!-- 9. Install sutady custom psplash (deepseek_taffy + blue-white progress bar) -->
-	<CMD state="Updater" type="push" body="send" file="files/psplash/psplash" ifdev="MX6ULL">Sending sutady psplash</CMD>
-	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p2/usr/bin/psplash" ifdev="MX6ULL">Installing sutady psplash</CMD>
-	<CMD state="Updater" type="push" body="$ chmod +x /mnt/mmcblk1p2/usr/bin/psplash" ifdev="MX6ULL">Chmod sutady psplash</CMD>
-	<CMD state="Updater" type="push" body="send" file="files/psplash/psplash-write" ifdev="MX6ULL">Sending sutady psplash-write</CMD>
-	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p2/usr/bin/psplash-write" ifdev="MX6ULL">Installing sutady psplash-write</CMD>
-	<CMD state="Updater" type="push" body="$ chmod +x /mnt/mmcblk1p2/usr/bin/psplash-write" ifdev="MX6ULL">Chmod sutady psplash-write</CMD>
+	<!-- 9. Install cjz custom psplash (deepseek_taffy + blue-white progress bar) -->
+	<CMD state="Updater" type="push" body="send" file="files/psplash/psplash" ifdev="MX6ULL">Sending cjz psplash</CMD>
+	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p2/usr/bin/psplash" ifdev="MX6ULL">Installing cjz psplash</CMD>
+	<CMD state="Updater" type="push" body="$ chmod +x /mnt/mmcblk1p2/usr/bin/psplash" ifdev="MX6ULL">Chmod cjz psplash</CMD>
+	<CMD state="Updater" type="push" body="send" file="files/psplash/psplash-write" ifdev="MX6ULL">Sending cjz psplash-write</CMD>
+	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p2/usr/bin/psplash-write" ifdev="MX6ULL">Installing cjz psplash-write</CMD>
+	<CMD state="Updater" type="push" body="$ chmod +x /mnt/mmcblk1p2/usr/bin/psplash-write" ifdev="MX6ULL">Chmod cjz psplash-write</CMD>
 
 	<CMD state="Updater" type="push" body="$ sleep 1">delay</CMD>
 	<CMD state="Updater" type="push" body="$ sync">Sync...</CMD>
 	<CMD state="Updater" type="push" body="$ umount /mnt/mmcblk1p2">Unmounting rootfs partition</CMD>
-	<CMD state="Updater" type="push" body="$ echo Update Complete - sutady!">Done</CMD>
+	<CMD state="Updater" type="push" body="$ echo Update Complete - cjz!">Done</CMD>
   </LIST>
 
 
