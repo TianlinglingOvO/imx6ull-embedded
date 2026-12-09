@@ -37,16 +37,22 @@
 ├── psplash/                  # Yocto psplash 源码树（仅精准跟踪配色与构建改动）
 │   ├── psplash-colors.h      # 纯白背景 + 蓝白进度条配色
 │   └── configure.ac          # AC_CONFIG_HEADERS 兼容 Ubuntu 24.04 automake
+├── busybox/                  # BusyBox 1.29.0 源码树（仅精准跟踪交叉编译与中文补丁）
+│   ├── Makefile              # ARCH ?= arm / CROSS_COMPILE ?= arm-linux-gnueabihf-
+│   └── libbb/                # printable_string.c / unicode.c（中文显示支持）
+├── rootfs-overlay/           # 根文件系统核心启动配置（由构建脚本同步至 rootfs/）
+│   └── etc/                  # inittab、fstab、init.d/rcS、profile
 ├── mfgtool/                  # 专属 MfgTool（cjz）核心配置留档
 │   ├── Mfgtool2-cjz-eMMC.vbs              # Windows 一键烧录入口（-l eMMC-cjz）
 │   └── ucl2.xml              # 含 <LIST name="eMMC-cjz"> 一条龙烧录配置
 └── scripts/
     ├── boot_ram.uuu          # uuu 纯内存加载 U-Boot + zImage + dtb 脚本
+    ├── build_rootfs.sh       # 根文件系统一键组装、精简库与 rootfs.ext4 打包校验脚本
     └── git-hooks/
         └── pre-commit        # 提交前检查是否同步更新 TASKS.md / CHANGELOG.md
 ```
 
-*(后续将按任务逐步新增 `busybox/`、`drivers/`、`apps/` 等子目录。)*
+*(后续将按任务逐步新增 `drivers/` 子目录。)*
 
 ## 开发与编译环境
 
@@ -101,7 +107,19 @@ autoreconf -fi
 make
 ```
 
-### 4. 专属 MfgTool（`cjz` 一条龙烧录包）
+### 4. BusyBox 根文件系统与 `rootfs.ext4` 构建
+
+```bash
+# 1. 编译并安装 BusyBox 1.29.0 至 rootfs/
+cd ~/linux/finalhomework/busybox
+make defconfig && make -j12
+make install CONFIG_PREFIX=/home/cjz/linux/finalhomework/rootfs
+
+# 2. 一键组装目录、精简动态库（6.0 MB）、同步 rootfs-overlay/etc/ 并打包校验 build/rootfs.ext4
+~/linux/finalhomework/scripts/build_rootfs.sh
+```
+
+### 5. 专属 MfgTool（`cjz` 一条龙烧录包）
 
 - 完整 Windows 可执行烧录包位于共享目录 `/mnt/hgfs/linux_share/finalhomework/mfgtool-cjz/`（核心配置 `Mfgtool2-cjz-eMMC.vbs` 与 `ucl2.xml` 已留档在仓库 `mfgtool/` 目录）。
 - 实机烧录方式：开发板拨码至 **USB 模式（`01000000`）**，将 `USB_OTG` 直接连接 Windows 主机，在 Windows 下双击 **`Mfgtool2-cjz-eMMC.vbs`** 点击 Start；烧录完成后断电拨回 **eMMC（`10100110`）** 上电启动。

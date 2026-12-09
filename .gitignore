@@ -52,10 +52,11 @@ rootfs/
 tftp/
 mfgtool-out/
 
-# --- U-Boot / Kernel / psplash 上游源码树（整体忽略；仅通过 git add -f 精准跟踪自研改动文件） ---
+# --- U-Boot / Kernel / psplash / BusyBox 上游源码树（整体忽略；仅通过 git add -f 精准跟踪自研改动文件） ---
 /uboot/
 /kernel/
 /psplash/
+/busybox/
 
 # --- 大体积中间图像（可由 assets/ 下 PNG 重新生成） ---
 *.ppm

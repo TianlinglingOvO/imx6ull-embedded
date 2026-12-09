@@ -4,6 +4,26 @@
 
 ---
 
+## [2026-12-09] 完成任务 2.3（表 1 第 4 项）：BusyBox 根文件系统构建与 `rootfs.ext4` 镜像
+
+### 新增与修改
+- **BusyBox 1.29.0 交叉编译（`busybox/`）**：
+  - 将 `ResourceLibrary/rootsys/busybox-1.29.0.tar.zip` 归档至 `pkg/` 并解压至 `busybox/`，在 `.gitignore` 中新增 `/busybox/`。
+  - 修改 `busybox/Makefile`（`CROSS_COMPILE ?= arm-linux-gnueabihf-`、`ARCH ?= arm`），修改 `busybox/libbb/printable_string.c` 与 `busybox/libbb/unicode.c` 解除 `0x7f` 限制支持中文文件名显示。
+  - 执行 `make defconfig`、确认动态链接与 Unicode 支持，交叉编译并安装至 `rootfs/`（ARM 32-bit EABI5 动态链接可执行文件，依赖 `libc.so.6` / `libm.so.6` / `libresolv.so.2`）。
+- **核心启动配置文件（`rootfs-overlay/etc/`）**：
+  - 新增 `inittab`、`fstab`、`init.d/rcS`（启用 `mount -a`、`mdev -s` 及 `/proc/sys/kernel/hotplug` 以支持后续驱动自动建节点、设置 `hostname imx6ull-cjz` 与 `lo` 回环）、`profile`（设置 `PATH`、`UTF-8` 中文环境与 `[root@imx6ull-cjz:\w]# ` 提示符）。
+- **脚本化构建与镜像精简优化（`scripts/build_rootfs.sh`）**：
+  - 新增一键构建脚本，自动补齐 16 个标准目录、仅拷贝运行时 `.so*` 动态库并执行 `arm-linux-gnueabihf-strip --strip-debug`，将根文件系统体积从平时实验的 **125 MB** 精简至 **6.0 MB**（缩减约 **95%**，为报告六-3 提供优化对比数据）。
+  - 使用 `dd` + `mkfs.ext4 -F -L rootfs -O ^metadata_csum,^64bit,^orphan_file -d rootfs/ build/rootfs.ext4` 生成 64 MB（块大小 4096 B）镜像，显式关闭 Ubuntu 24.04 `mke2fs 1.47` 默认新特性以确保 Linux 4.1.15 内核可正常读写挂载。
+- **任务分层整理**：重构 `TASKS.md` 阶段 2 为「2A. 必做主线（表 1）」与「2B. 可选拓展池（表 2）」，同步更新 `README.md`。
+
+### 验证与交付
+- 经 `e2fsck -fn`、`dumpe2fs -h` 与 `debugfs` 校验：`build/rootfs.ext4` 文件系统健康、不含 4.1.15 不兼容特性、内部 16 个标准一级目录与 `linuxrc` 完整无误（可用空间 ~50 MB）。
+- 已将 `build/rootfs.ext4` 拷贝至共享目录 `/mnt/hgfs/linux_share/finalhomework/output/rootfs/rootfs.ext4`，并刷新 `output/README.txt` MD5 校验清单。
+
+---
+
 ## [2026-12-09] 完成任务 2.2：创建专属设备树 `imx6ull-cjz-emmc-7-1024x600.dts` 并编出 `.dtb`
 
 ### 新增与修改

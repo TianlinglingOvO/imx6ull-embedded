@@ -34,27 +34,33 @@
 
 ## 阶段 2：期末大作业正式考核实施（对照 `doc/课程期末考核要求.docx`）
 
-> **项目名称**：基于 I.MX6ULL 的嵌入式 Linux 系统构建与驱动开发（主标识：`cjz` · 彩蛋标签：`sutady`）
-> **功能拓展策略**：保底稳拿 **第一段 ① U-Boot 自定义命令（3 分，已完成）**；优先将表 1 六项基本要求全部打磨扎实，二段（用户登录 2 分）/ 三段（设备树 LED 3 分）视后续时间与把握度按需决定是否加做
+> **项目名称**：基于 I.MX6ULL 的嵌入式 Linux 系统构建与驱动开发（主标识：`cjz` · 彩蛋：`sutady`）
+> **策略说明**：清晰区分为 **「必做主线（表 1）」** 与 **「可选拓展池（表 2）」**——优先 100% 夯实必做主线，拓展项按余力决定，不构成负担。
 
-- [x] 研读《课程期末考核要求.docx》与《考查报告模板.docx》，确定 6 项基本要求与推进路线
-- [x] **2.1 完善 U-Boot 移植与个性化（基本要求 2 + 拓展一段 ①）**
-  - [x] 在 `uboot/cmd/Kconfig` 新增 `CONFIG_CMD_CIALLO` / `CONFIG_CMD_MYINFO`，改 `cmd/Makefile` 为 `obj-$(CONFIG_CMD_...)` 并在 `mx6ull_alientek_emmc_defconfig` 中开启
-  - [x] 统一外部标识为 `-cjz` / `imx6ull-cjz-emmc-7-1024x600.dtb`，保留 `checkboard()` 中的 `Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)` 与 `myinfo` 彩蛋，重编 `u-boot.imx` 并同步校验
-- [x] **2.2 专属设备树 `.dts` 与内核整理（基本要求 3）**
-  - [x] 创建专属设备树 `kernel/arch/arm/boot/dts/imx6ull-cjz-emmc-7-1024x600.dts`（继承 7 寸 `1024x600` 屏、写入个人 `model` 标识并禁用原厂 `leds` 心跳灯），加入 `dts/Makefile` 编译生成 `imx6ull-cjz-emmc-7-1024x600.dtb` 并经 `dtc` 反编译校验通过
-- [ ] **2.3 BusyBox 根文件系统构建与 `rootfs.ext4` 镜像（基本要求 4，可选拓展二段 ③）**
-  - [ ] 解压 `ResourceLibrary/rootsys/busybox-1.29.0.tar.zip` 至 `busybox/` 并交叉编译
-  - [ ] 编写脚本化根文件系统构建脚本（完整目录结构、动态库、`/etc/inittab`、`/etc/init.d/rcS`、`/etc/fstab`、`/etc/profile`，集成 `psplash` 进度条）
-  - [ ] （可选拓展二段 ③）配置 `getty`/`login` 与 `/etc/passwd`、`/etc/shadow` 实现开机账号密码登录
-  - [ ] 制作 `rootfs.ext4` 镜像并记录制作命令、镜像大小与优化对比数据
-- [ ] **2.4 LED 字符设备驱动与规律亮灭测试程序（基本要求 5，可选拓展三段 ⑤）**
-  - [ ] 在 `drivers/led/` 编写字符设备驱动（`alloc_chrdev_region`、`cdev`、`file_operations`、`class_create`/`device_create` 自动建节点、并发互斥/原子锁保护；若做拓展三段 ⑤ 则补加设备树 `of_get_named_gpio`）
-  - [ ] 编写用户态规律亮灭测试程序（可复现节奏，如 SOS / 心跳闪烁），集成到根文件系统并完成加载与实测
-- [ ] **2.5 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 全链路实机验收（基本要求 6 + 预热 3 收尾）**
-  - [ ] 更新 `mfgtool-cjz`（`cfg.ini`、`ucl2.xml`、专属镜像）支持将自制 `rootfs.ext4` + 专属 U-Boot/内核/`.dtb`/驱动完整烧录至 eMMC
-  - [ ] 通过 USB-OTG 实机刷入 eMMC，切回 eMMC（`10100110`）启动完成全部 6 项端到端测试并留存截图
-- [ ] **2.6 交付材料打包与考查报告撰写（附录 A & B）**
-  - [ ] 拍摄 ≤3 分钟 eMMC 启动全过程演示视频（上电 → 开机图 → 用户登录 → 命令行 → LED 规律亮灭）
-  - [ ] 导出 U-Boot / 内核改动补丁（diff）、`.config`/`.dts`、驱动与测试程序、rootfs 构建脚本、mfgtool 配置与全部镜像并打包
-  - [ ] 按模板完成 12 页+ Word 考查报告（七大模块 + 附录 A/B）并推送最终代码至 GitHub
+### 2A. 必做主线（表 1 基本要求 1~6 + 交付材料）
+
+- [x] **基本要求 1 — 开发环境搭建**：交叉编译链（Linaro 4.9.4）、串口、TFTP/NFS 就绪
+- [x] **基本要求 2 — U-Boot 移植与个性化**
+  - [x] `EXTRAVERSION=-cjz`、默认 `fdt_file=imx6ull-cjz-emmc-7-1024x600.dtb`、`checkboard()` 打印 `Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)`，已实机验证
+- [x] **基本要求 3 — 内核移植、开机图片与专属设备树**
+  - [x] `1024x600` 全屏 `deepseeks` 开机 Logo 实机验证通过
+  - [x] 创建 `imx6ull-cjz-emmc-7-1024x600.dts`（个人 `model` + 禁用原厂 `leds` 心跳灯）并编出 `.dtb`
+- [x] **基本要求 4 — BusyBox 根文件系统与 `rootfs.ext4` 镜像**
+  - [x] 解压并交叉编译安装 `busybox-1.29.0` 至 `rootfs/`（含中文显示支持）
+  - [x] 在 `rootfs-overlay/etc/` 编写 4 个核心启动配置（`inittab`、`fstab`、`init.d/rcS`、`profile`）
+  - [x] 编写并运行 `scripts/build_rootfs.sh`，精简动态库至 `6.0 MB`（较平时实验 `125 MB` 缩减 95%），打包兼容 Linux 4.1.15 的 64 MB `build/rootfs.ext4` 并通过 `e2fsck`/`dumpe2fs`/`debugfs` 校验
+- [ ] **基本要求 5 — LED 字符设备驱动与规律亮灭测试程序**
+  - [ ] 在 `drivers/led/` 编写字符设备驱动（设备号申请、`cdev`、`file_operations`、`class_create`/`device_create` 自动建节点、并发保护）
+  - [ ] 编写用户态规律亮灭测试程序（可复现节奏），编译放入根文件系统并实测
+- [ ] **基本要求 6 — 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 启动实机验收**
+  - [ ] 更新 `mfgtool-cjz/ucl2.xml` 烧写自制 `rootfs.ext4` 与最终镜像，通过 USB-OTG 刷入 eMMC
+  - [ ] 切回 eMMC（`10100110`）启动完成端到端 6 项测试并留存截图
+- [ ] **交付材料与考查报告（附录 A & B）**
+  - [ ] 拍摄 ≤3 分钟 eMMC 启动全过程演示视频（上电 → 开机图 → 命令行 → LED 规律亮灭）
+  - [ ] 打包源码补丁、`.config`/`.dts`、驱动与测试程序、rootfs 脚本与镜像，按模板完成 12 页+ 考查报告并推送最终代码
+
+### 2B. 可选拓展池（表 2 三段共 8 分，按需选做、不强求）
+
+- [x] **第一段（3 分）① U-Boot 自定义命令**：已通过 `cmd/Kconfig` + `cmd/Makefile` + `defconfig` 完整接入 `ciallo` / `myinfo` 并实机验证（**已稳拿 3 分**）
+- [ ] **第二段（2 分，可选）**：② 内核 USB 驱动模块化 / ③ 开机进入用户登录（`getty`/`login` + `/etc/passwd` + `/etc/shadow`）
+- [ ] **第三段（3 分，可选）**：④ 其他外设驱动 / ⑤ 设备树方式描述 LED（`of_get_named_gpio`）/ ⑥ Qt 应用集成
