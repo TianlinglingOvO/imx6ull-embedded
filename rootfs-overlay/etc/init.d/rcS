@@ -1,0 +1,16 @@
+#!/bin/sh
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+LD_LIBRARY_PATH=/lib:/usr/lib
+export PATH LD_LIBRARY_PATH
+
+mount -a
+
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+mdev -s
+
+hostname imx6ull-cjz
+ifconfig lo 127.0.0.1 up
+
+echo "=== Welcome to IMX6ULL-CJZ Linux (202410214103 chenjunzhe) ==="
