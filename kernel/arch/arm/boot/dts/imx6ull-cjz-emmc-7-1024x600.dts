@@ -1,0 +1,10 @@
+#include "imx6ull-14x14-emmc-7-1024x600-c.dts"
+
+/ {
+	model = "IMX6ULL-CJZ-EMMC-7-1024x600 (202410214103 chenjunzhe)";
+
+	/* Disable built-in gpio-leds so our LED char driver can control GPIO1_IO03 */
+	leds {
+		status = "disabled";
+	};
+};

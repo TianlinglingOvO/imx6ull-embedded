@@ -29,6 +29,8 @@
 │       └── Makefile          # 受 CONFIG_CMD_CIALLO / MYINFO 控制编译
 ├── kernel/                   # 正点原子 Linux 4.1.15 v2.7 源码树（仅精准跟踪改动文件）
 │   ├── Makefile              # 默认 ARCH=arm / CROSS_COMPILE=arm-linux-gnueabihf-
+│   ├── arch/arm/boot/dts/imx6ull-cjz-emmc-7-1024x600.dts # 专属设备树（个人 model + 禁用原厂 leds）
+│   ├── arch/arm/boot/dts/Makefile         # 注册专属 .dtb 编译目标
 │   ├── drivers/video/console/fbcon.c      # 取消旧居中高度偏移以支持全屏 Logo
 │   ├── drivers/video/fbdev/core/fbmem.c   # 恢复全屏 Logo 起始坐标 (0, y)
 │   └── scripts/dtc/dtc-lexer.lex.c_shipped # GCC 13 兼容（extern yylloc）

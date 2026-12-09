@@ -4,6 +4,22 @@
 
 ---
 
+## [2026-12-09] 完成任务 2.2：创建专属设备树 `imx6ull-cjz-emmc-7-1024x600.dts` 并编出 `.dtb`
+
+### 新增与修改
+- 新增专属设备树源码 `kernel/arch/arm/boot/dts/imx6ull-cjz-emmc-7-1024x600.dts`：
+  - 通过 `#include "imx6ull-14x14-emmc-7-1024x600-c.dts"` 继承 7 寸 `1024x600` 电容屏与 eMMC 硬件配置；
+  - 设置专属板级标识 `model = "IMX6ULL-CJZ-EMMC-7-1024x600 (202410214103 chenjunzhe)"`（开机后可通过 `/proc/device-tree/model` 验证加载生效）；
+  - 禁用内核自带心跳灯节点 `leds { status = "disabled"; }`，防止后续自研 LED 字符设备驱动操作 `GPIO1_IO03` 时产生冲突。
+- 在 `kernel/arch/arm/boot/dts/Makefile` 注册 `imx6ull-cjz-emmc-7-1024x600.dtb`，更新 `scripts/boot_ram.uuu` 指向新专属 `.dtb`。
+- 调整 `TASKS.md` 策略：优先夯实表 1 全部基本要求，第一段拓展（3 分）已完成，二/三段拓展留作按需可选项。
+
+### 验证与交付
+- 执行 `make imx6ull-cjz-emmc-7-1024x600.dtb` 生成 39 KB 二进制设备树，经 `dtc -I dtb -O dts` 反编译确认 `model`、`1024x600`（`0x400 x 0x258`）时序及 `leds` 禁用状态均正确生效。
+- 同步最新 `imx6ull-cjz-emmc-7-1024x600.dtb` 至共享目录 `output/kernel/` 与 `mfgtool-cjz/Profiles/Linux/OS Firmware/files/boot/`，刷新 `output/README.txt` MD5 校验清单。
+
+---
+
 ## [2026-12-09] 统一对外验收主标识为 `cjz`（保留 `sutady` 彩蛋）
 
 ### 修改与同步
