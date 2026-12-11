@@ -4,6 +4,20 @@
 
 ---
 
+## [2026-12-11] 完成基本要求 5：LED 字符设备驱动、SOS 测试程序编译并打包进 `rootfs.ext4`
+
+### 新增与修改
+- 补全 `drivers/led/cjz_led.c` 中的 `led_switch()`（操作 `GPIO1_DR` bit 3 低电平点亮/高电平熄灭）与 `led_write()`（`copy_from_user` 安全接收 1 字节，兼容数字 `1`/`0` 与字符 `'1'`/`'0'`）。
+- 补全 `drivers/led/cjz_led_app.c` 中的 SOS 摩斯电码规律循环（三短 200ms — 三长 600ms — 三短 200ms — 停顿 1500ms）。
+- 更新 `.gitignore` 忽略可重建二进制产物 `drivers/led/cjz_led_app` 与 `rootfs-overlay/drivers/`；同步更新 `TASKS.md` 与 `README.md`。
+
+### 验证与交付
+- 执行 `make deploy` 编译生成 `cjz_led.ko`（6.8 KB）与 `cjz_led_app`（11 KB），`modinfo` 确认 `vermagic: 4.1.15 SMP preempt mod_unload modversions ARMv7 p2v8`、`license: GPL`、`author: chenjunzhe` 与内核完全匹配。
+- 运行 `scripts/build_rootfs.sh` 重新打包 `build/rootfs.ext4`（64 MB），`debugfs` 确认 `/drivers/cjz_led.ko` 与可执行 `/drivers/cjz_led_app` 已成功打入；确认内核已内置 `CONFIG_EXT4_FS=y`。
+- 同步最新 `cjz_led.ko`、`cjz_led_app` 至共享目录 `output/drivers/`，更新 `output/rootfs/rootfs.ext4` 及 `output/README.txt` MD5 清单。
+
+---
+
 ## [2026-12-10] 存档：搭建基本要求 5（LED 字符设备驱动）极简骨架
 
 ### 新增

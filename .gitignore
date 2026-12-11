@@ -59,6 +59,10 @@ mfgtool-out/
 /psplash/
 /busybox/
 
+# --- 驱动与应用编译产物（通过 make deploy 重建，不入库） ---
+drivers/led/cjz_led_app
+rootfs-overlay/drivers/
+
 # --- 大体积中间图像（可由 assets/ 下 PNG 重新生成） ---
 *.ppm
 

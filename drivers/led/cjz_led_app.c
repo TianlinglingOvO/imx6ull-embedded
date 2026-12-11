@@ -34,18 +34,21 @@ int main(void)
 
 	printf("cjz_led_app running: SOS pattern (Ctrl+C to stop)\n");
 
-	/*
-	 * TODO 3：用 while(1) 和 blink_once(fd, 亮ms, 灭ms) 写出规律亮灭
-	 * 例如 SOS 摩斯电码规律：
-	 *   - 三短：for 循环 3 次 blink_once(fd, 200, 200);
-	 *   - 间隔：usleep(400 * 1000);
-	 *   - 三长：for 循环 3 次 blink_once(fd, 600, 200);
-	 *   - 间隔：usleep(400 * 1000);
-	 *   - 三短：for 循环 3 次 blink_once(fd, 200, 200);
-	 *   - 每轮停顿：usleep(1500 * 1000);
-	 */
+	/* SOS 摩斯电码规律循环：三短(200ms) - 三长(600ms) - 三短(200ms) */
 	while (1) {
-		/* 请在这里完成 TODO 3 */
+		int i;
+
+		for (i = 0; i < 3; i++)
+			blink_once(fd, 200, 200);
+		usleep(400 * 1000);
+
+		for (i = 0; i < 3; i++)
+			blink_once(fd, 600, 200);
+		usleep(400 * 1000);
+
+		for (i = 0; i < 3; i++)
+			blink_once(fd, 200, 200);
+		usleep(1500 * 1000);
 	}
 
 	close(fd);

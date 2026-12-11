@@ -119,7 +119,18 @@ make install CONFIG_PREFIX=/home/cjz/linux/finalhomework/rootfs
 ~/linux/finalhomework/scripts/build_rootfs.sh
 ```
 
-### 5. 专属 MfgTool（`cjz` 一条龙烧录包）
+### 5. LED 字符设备驱动与规律亮灭测试程序
+
+```bash
+# 编译 cjz_led.ko 与 cjz_led_app，并部署到 rootfs-overlay/drivers/
+cd ~/linux/finalhomework/drivers/led
+make deploy
+
+# 重新打包包含驱动的 rootfs.ext4
+~/linux/finalhomework/scripts/build_rootfs.sh
+```
+
+### 6. 专属 MfgTool（`cjz` 一条龙烧录包）
 
 - 完整 Windows 可执行烧录包位于共享目录 `/mnt/hgfs/linux_share/finalhomework/mfgtool-cjz/`（核心配置 `Mfgtool2-cjz-eMMC.vbs` 与 `ucl2.xml` 已留档在仓库 `mfgtool/` 目录）。
 - 实机烧录方式：开发板拨码至 **USB 模式（`01000000`）**，将 `USB_OTG` 直接连接 Windows 主机，在 Windows 下双击 **`Mfgtool2-cjz-eMMC.vbs`** 点击 Start；烧录完成后断电拨回 **eMMC（`10100110`）** 上电启动。

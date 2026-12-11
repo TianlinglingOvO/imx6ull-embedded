@@ -37,17 +37,17 @@ static struct cdev led_cdev;	/* cdev 字符设备结构体 */
 static struct class *led_class;	/* 设备类（用于自动创建 /dev 节点） */
 static struct device *led_dev;	/* 设备节点 /dev/cjz_led */
 
-/*
- * TODO 1：控制 LED 亮灭（跟实验五 led_switch 一模一样！）
- * 提示：
- *   u32 val = readl(GPIO1_DR);
- *   如果 sta == LED_ON  -> val &= ~(1 << 3);  // 低电平点亮
- *   否则                -> val |= (1 << 3);   // 高电平熄灭
- *   writel(val, GPIO1_DR);
- */
+/* 控制 LED 亮灭（GPIO1_IO03 低电平点亮，高电平熄灭） */
 static void led_switch(u8 sta)
 {
-	/* 请在这里完成 TODO 1 */
+	u32 val;
+
+	val = readl(GPIO1_DR);
+	if (sta == LED_ON)
+		val &= ~(1 << 3);
+	else
+		val |= (1 << 3);
+	writel(val, GPIO1_DR);
 }
 
 static int led_open(struct inode *inode, struct file *filp)
@@ -60,19 +60,23 @@ static int led_release(struct inode *inode, struct file *filp)
 	return 0;
 }
 
-/*
- * TODO 2：接收用户态写过来的 1 个字节（0 熄灭，1 点亮）
- * 提示：
- *   1. unsigned char databuf[1];
- *   2. if (copy_from_user(databuf, buf, 1) != 0) return -EFAULT;
- *   3. 如果 databuf[0] == LED_ON || databuf[0] == '1'  -> led_switch(LED_ON);
- *      否则如果 databuf[0] == LED_OFF || databuf[0] == '0' -> led_switch(LED_OFF);
- *   4. return cnt;
- */
+/* 接收用户态写过来的 1 个字节（兼容数字 1/0 与字符 '1'/'0'） */
 static ssize_t led_write(struct file *filp, const char __user *buf,
 			 size_t cnt, loff_t *offt)
 {
-	/* 请在这里完成 TODO 2 */
+	unsigned char databuf[1];
+
+	if (cnt == 0)
+		return 0;
+
+	if (copy_from_user(databuf, buf, 1) != 0)
+		return -EFAULT;
+
+	if (databuf[0] == LED_ON || databuf[0] == '1')
+		led_switch(LED_ON);
+	else if (databuf[0] == LED_OFF || databuf[0] == '0')
+		led_switch(LED_OFF);
+
 	return cnt;
 }
 

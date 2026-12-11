@@ -49,10 +49,10 @@
   - [x] 解压并交叉编译安装 `busybox-1.29.0` 至 `rootfs/`（含中文显示支持）
   - [x] 在 `rootfs-overlay/etc/` 编写 4 个核心启动配置（`inittab`、`fstab`、`init.d/rcS`、`profile`）
   - [x] 编写并运行 `scripts/build_rootfs.sh`，精简动态库至 `6.0 MB`（较平时实验 `125 MB` 缩减 95%），打包兼容 Linux 4.1.15 的 64 MB `build/rootfs.ext4` 并通过 `e2fsck`/`dumpe2fs`/`debugfs` 校验
-- [-] **基本要求 5 — LED 字符设备驱动与规律亮灭测试程序**
-  - [x] 搭建极简教材风格 `drivers/led/` 骨架（`Makefile`、`cjz_led.c`、`cjz_led_app.c`），预留 3 处核心 `TODO`
-  - [ ] 补全 `cjz_led.c`（`TODO 1` `led_switch`、`TODO 2` `led_write`）与 `cjz_led_app.c`（`TODO 3` SOS 规律亮灭）
-  - [ ] 编译生成 `cjz_led.ko` 与 `cjz_led_app`，部署进 `rootfs-overlay/drivers/` 并重新打包 `rootfs.ext4`
+- [x] **基本要求 5 — LED 字符设备驱动与规律亮灭测试程序**
+  - [x] 搭建极简教材风格 `drivers/led/` 骨架（`Makefile`、`cjz_led.c`、`cjz_led_app.c`）
+  - [x] 补全 `cjz_led.c`（`led_switch`、`led_write`）与 `cjz_led_app.c`（SOS 摩斯电码规律亮灭）
+  - [x] 编译生成 `cjz_led.ko`（`vermagic: 4.1.15`）与 `cjz_led_app`，部署至 `rootfs-overlay/drivers/` 并重新打包校验 `build/rootfs.ext4`（待第 6 项刷入 eMMC 后实机点亮验收）
 - [ ] **基本要求 6 — 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 启动实机验收**
   - [ ] 更新 `mfgtool-cjz/ucl2.xml` 烧写自制 `rootfs.ext4` 与最终镜像，通过 USB-OTG 刷入 eMMC
   - [ ] 切回 eMMC（`10100110`）启动完成端到端 6 项测试并留存截图
