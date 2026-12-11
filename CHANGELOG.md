@@ -4,6 +4,26 @@
 
 ---
 
+## [2026-12-11] 完成基本要求 6：定制 MfgTool 烧录 `rootfs.ext4` 至 eMMC 并全链路实机验收通过
+
+### 修改与归档
+- **升级专属 `mfgtool-cjz` 烧录方案**：
+  - 将自制 64 MB `build/rootfs.ext4` 拷贝至 `mfgtool-cjz/Profiles/Linux/OS Firmware/files/filesystem/rootfs.ext4`；
+  - 更新 `ucl2.xml` 中 `<LIST name="eMMC-cjz">` 第 7 步，移除原出厂 `rootfs.tar.bz2` / `psplash` 流程，改用 `pipe dd of=/dev/mmcblk1p2 bs=1M conv=fsync` + `frf` 直接整块烧写自制 `rootfs.ext4`（30 条 `<CMD>`，烧录速度显著提升）；
+  - 更新 `cfg.ini` 中 `[LIST] name = eMMC-cjz`，并将最新 `cfg.ini` 与 `ucl2.xml` 同步留档至仓库 `mfgtool/` 目录。
+- 同步更新 `TASKS.md`（表 1 全部 6 项实践开发与实机验证均已 `[x]` 完工，阶段 1 预热 1~3 全部 `[x]`）与 `README.md`。
+
+### 实机验收结果（全部一次性通过）
+- 静态全校验（XML 语法、纯 ASCII、`cfg.ini`/`.vbs` 一致性、9 个引用文件存在性与 4 个核心成品 MD5）100% 通过。
+- Windows 下通过 USB-OTG（拨码 `01000000`）运行 `Mfgtool2-cjz-eMMC.vbs` 一次性成功刷入 eMMC。
+- 拨回 eMMC 启动（`10100110`）端到端实机验证全部通过：
+  - **U-Boot**：串口输出 `U-Boot 2016.03-cjz (Dec 09 2026 - 10:50:58 +0800)`、`Board: IMX6ULL-SUTADY EMMC (202410214103 chenjunzhe)`、`DRAM: 512 MiB`、`MMC: FSL_SDHC: 0, FSL_SDHC: 1`，自定义命令 `ciallo` 与 `myinfo` 正常运行；
+  - **内核与专属设备树**：自动加载 `zImage`（7,036,728 B）与 `imx6ull-cjz-emmc-7-1024x600.dtb`（39,503 B），7 寸 LCD 屏全屏显示 `deepseeks` 开机图片，系统内 `cat /proc/device-tree/model` 输出 `IMX6ULL-CJZ-EMMC-7-1024x600 (202410214103 chenjunzhe)`；
+  - **自制 BusyBox 根文件系统**：离线从 eMMC 挂载 `rootfs.ext4` 成功，打印欢迎语并正常进入 shell，一级目录完整；
+  - **LED 字符设备驱动**：`insmod /drivers/cjz_led.ko` 输出 `cjz_led init ok! major=248, minor=0`，`mdev` 自动创建 `/dev/cjz_led`（`248, 0`），运行 `/drivers/cjz_led_app` 后红灯稳定按 SOS 摩斯电码规律闪烁。
+
+---
+
 ## [2026-12-11] 完成基本要求 5：LED 字符设备驱动、SOS 测试程序编译并打包进 `rootfs.ext4`
 
 ### 新增与修改

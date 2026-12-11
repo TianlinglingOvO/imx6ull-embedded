@@ -27,10 +27,10 @@
   - [x] 准备独立的大作业 Linux 内核源码（正点原子 v2.7）与编译配置
   - [x] 制作并替换自定义内核开机 Logo（`1024x600` 全屏 `deepseeks`）及 `fbmem.c`/`fbcon.c` 全屏显示验证
   - [x] 拉取、定制配色与图片（`deepseek_taffy` + 蓝白进度条）并交叉编译 `psplash`，通过 `uuu` 纯内存 `initramfs` 实机验证 0%→100% 动画效果
-- [-] **预热 3 — 制作专属 MfgTool 烧录工具（主标识：`cjz`）**
+- [x] **预热 3 — 制作专属 MfgTool 烧录工具（主标识：`cjz`）**
   - [x] 获取 MfgTool 基础包（复用 `ResourceLibrary/developmentTools/mfgtool-1.zip` 解压搭建 `mfgtool-cjz/`）
-  - [x] 修改 U-Boot 版本标签（`-cjz`）与默认 `fdt_file`（`imx6ull-cjz-emmc-7-1024x600.dtb`），更新专属 `.vbs` 与 `ucl2.xml`（集成 U-Boot / `zImage` / `.dtb` / `psplash`）并通过静态 XML/文件/MD5 全校验
-  - [!] 实机验证专属 MfgTool 烧录流程（待完成自制 `rootfs.ext4` 与 LED 驱动后统一刷入 eMMC 验收）
+  - [x] 修改 U-Boot 版本标签（`-cjz`）与默认 `fdt_file`（`imx6ull-cjz-emmc-7-1024x600.dtb`），更新专属 `.vbs`、`cfg.ini` 与 `ucl2.xml` 并通过静态 XML/文件/MD5 全校验
+  - [x] 实机验证专属 MfgTool 烧录流程（已升级为烧录自制 `rootfs.ext4`，并完成 eMMC 实机启动验收）
 
 ## 阶段 2：期末大作业正式考核实施（对照 `doc/课程期末考核要求.docx`）
 
@@ -53,9 +53,9 @@
   - [x] 搭建极简教材风格 `drivers/led/` 骨架（`Makefile`、`cjz_led.c`、`cjz_led_app.c`）
   - [x] 补全 `cjz_led.c`（`led_switch`、`led_write`）与 `cjz_led_app.c`（SOS 摩斯电码规律亮灭）
   - [x] 编译生成 `cjz_led.ko`（`vermagic: 4.1.15`）与 `cjz_led_app`，部署至 `rootfs-overlay/drivers/` 并重新打包校验 `build/rootfs.ext4`（待第 6 项刷入 eMMC 后实机点亮验收）
-- [ ] **基本要求 6 — 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 启动实机验收**
-  - [ ] 更新 `mfgtool-cjz/ucl2.xml` 烧写自制 `rootfs.ext4` 与最终镜像，通过 USB-OTG 刷入 eMMC
-  - [ ] 切回 eMMC（`10100110`）启动完成端到端 6 项测试并留存截图
+- [x] **基本要求 6 — 定制 MfgTool 烧录 `rootfs.ext4` 与 eMMC 启动实机验收**
+  - [x] 更新 `mfgtool-cjz`（`cfg.ini` 默认 `eMMC-cjz`、`ucl2.xml` 改用 `pipe dd` 烧写自制 `rootfs.ext4`），通过全部 6 项静态校验并经 USB-OTG 一次性成功刷入 eMMC
+  - [x] 切回 eMMC（`10100110`）启动完成全链路实机验收：U-Boot 标识与 `ciallo`/`myinfo`、7 寸屏全屏 `deepseeks` 开机图、专属设备树 `model`、自制 `rootfs.ext4` 离线启动、`insmod /drivers/cjz_led.ko` 自动建 `/dev/cjz_led`（major=248）及 `cjz_led_app` SOS 规律亮灭全部通过
 - [ ] **交付材料与考查报告（附录 A & B）**
   - [ ] 拍摄 ≤3 分钟 eMMC 启动全过程演示视频（上电 → 开机图 → 命令行 → LED 规律亮灭）
   - [ ] 打包源码补丁、`.config`/`.dts`、驱动与测试程序、rootfs 脚本与镜像，按模板完成 12 页+ 考查报告并推送最终代码

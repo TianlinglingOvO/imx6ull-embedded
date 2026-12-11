@@ -45,8 +45,9 @@
 ├── drivers/                  # 嵌入式驱动与用户态测试程序
 │   └── led/                  # LED 字符设备驱动（cjz_led.c / cjz_led_app.c / Makefile）
 ├── mfgtool/                  # 专属 MfgTool（cjz）核心配置留档
+│   ├── cfg.ini                            # 默认烧录配置（LIST = eMMC-cjz）
 │   ├── Mfgtool2-cjz-eMMC.vbs              # Windows 一键烧录入口（-l eMMC-cjz）
-│   └── ucl2.xml              # 含 <LIST name="eMMC-cjz"> 一条龙烧录配置
+│   └── ucl2.xml              # 含 <LIST name="eMMC-cjz">（直接 dd 烧写自制 rootfs.ext4）
 └── scripts/
     ├── boot_ram.uuu          # uuu 纯内存加载 U-Boot + zImage + dtb 脚本
     ├── build_rootfs.sh       # 根文件系统一键组装、精简库与 rootfs.ext4 打包校验脚本

@@ -239,29 +239,11 @@
 	<CMD state="Updater" type="push" body="$ sync">Sync...</CMD>
 	<CMD state="Updater" type="push" body="$ umount /mnt/mmcblk1p1">Unmounting vfat partition</CMD>
 
-	<!-- 7. Format and mount rootfs partition /dev/mmcblk1p2 -->
-	<CMD state="Updater" type="push" body="$ mkfs.ext3 -F -E nodiscard /dev/mmcblk1p2">Formatting rootfs partition</CMD>
-	<CMD state="Updater" type="push" body="$ mkdir -p /mnt/mmcblk1p2"/>
-	<CMD state="Updater" type="push" body="$ mount -t ext3 /dev/mmcblk1p2 /mnt/mmcblk1p2"/>
-
-	<!-- 8. Burn rootfs and kernel modules -->
-	<CMD state="Updater" type="push" body="pipe tar -jxv -C /mnt/mmcblk1p2" file="files/filesystem/rootfs.tar.bz2" ifdev="MX6ULL">Sending and writing rootfs</CMD>
+    <!-- 7. Burn custom BusyBox rootfs.ext4 directly to /dev/mmcblklp2 -->
+    <CMD state="Updater" type="push" body="pipe dd of=/dev/mmcblk1p2 bs=1M conv=fsync" file="files/filesystem/rootfs.ext4" ifdev="MX6ULL">Sending and writing cjz rootfs.ext4</CMD>
 	<CMD state="Updater" type="push" body="frf">Finishing rootfs write</CMD>
-	<CMD state="Updater" type="push" body="send" file="files/modules/modules.tar.bz2" ifdev="MX6ULL">Sending Modules file</CMD>
-	<CMD state="Updater" type="push" body="$ mkdir -p /mnt/mmcblk1p2/lib/modules">Mkdir -p /mnt/mmcblk1p2/lib/modules</CMD>
-	<CMD state="Updater" type="push" body="$ tar jxf $FILE -C /mnt/mmcblk1p2/lib/modules/" ifdev="MX6ULL">tar Modules file</CMD>
-
-	<!-- 9. Install cjz custom psplash (deepseek_taffy + blue-white progress bar) -->
-	<CMD state="Updater" type="push" body="send" file="files/psplash/psplash" ifdev="MX6ULL">Sending cjz psplash</CMD>
-	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p2/usr/bin/psplash" ifdev="MX6ULL">Installing cjz psplash</CMD>
-	<CMD state="Updater" type="push" body="$ chmod +x /mnt/mmcblk1p2/usr/bin/psplash" ifdev="MX6ULL">Chmod cjz psplash</CMD>
-	<CMD state="Updater" type="push" body="send" file="files/psplash/psplash-write" ifdev="MX6ULL">Sending cjz psplash-write</CMD>
-	<CMD state="Updater" type="push" body="$ cp $FILE /mnt/mmcblk1p2/usr/bin/psplash-write" ifdev="MX6ULL">Installing cjz psplash-write</CMD>
-	<CMD state="Updater" type="push" body="$ chmod +x /mnt/mmcblk1p2/usr/bin/psplash-write" ifdev="MX6ULL">Chmod cjz psplash-write</CMD>
-
 	<CMD state="Updater" type="push" body="$ sleep 1">delay</CMD>
 	<CMD state="Updater" type="push" body="$ sync">Sync...</CMD>
-	<CMD state="Updater" type="push" body="$ umount /mnt/mmcblk1p2">Unmounting rootfs partition</CMD>
 	<CMD state="Updater" type="push" body="$ echo Update Complete - cjz!">Done</CMD>
   </LIST>
 
